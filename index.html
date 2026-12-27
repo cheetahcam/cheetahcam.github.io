@@ -8,83 +8,86 @@
 <link rel="canonical" href="https://cheetahcam.github.io/">
 <meta property="og:title" content="치타캠 · CheetahCam">
 <meta property="og:description" content="쓰던 폰이 펫캠으로. 영상은 서버에 저장하지 않아요.">
-<meta property="og:image" content="https://cheetahcam.github.io/img/og.jpg">
+<meta property="og:image" content="https://cheetahcam.github.io/img/og.jpg?v=3">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cheetahcam.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#120903">
+<meta name="theme-color" content="#fff6e8">
 <link rel="icon" href="img/icon.png">
-<link rel="preload" href="font/p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/h.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:P;src:url(font/p.woff2) format("woff2");font-weight:45 920;font-display:swap}
-:root{--bg:#0f0703;--glow:255,132,24;--ink:#fff;--sub:#ffe0bd}
+@font-face{font-family:HK;src:url(font/h.woff2) format("woff2");font-display:swap}
+@font-face{font-family:HJ;src:url(font/hj.woff2) format("woff2");font-display:swap}
+@font-face{font-family:HL;src:url(font/hl.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{--bg:#fff6e8;--c:#fff6e8;--ink:#4a2c17;--or:#e2620b;--sub:#80583a;--h:HL,P,system-ui,sans-serif}
+html[lang=ko]{--h:HK,P,sans-serif}html[lang=ja]{--h:HJ,P,"Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif}html[lang^=zh]{--h:P,"PingFang TC","Noto Sans TC",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{font-family:P,system-ui,-apple-system,"Hiragino Sans","PingFang TC","Noto Sans JP","Noto Sans TC","Segoe UI",sans-serif;color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;position:relative}
 @supports(overflow:clip){body{overflow-x:clip}}
 a{color:inherit}
-:focus-visible{outline:3px solid #ffc05c;outline-offset:3px;border-radius:8px}
-.bar{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px max(20px,calc((100vw - 1180px)/2));transition:background .3s}
-.bar.on{background:rgba(15,7,3,.94)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;margin-right:auto;white-space:nowrap}
-.brand img{width:34px;height:34px;border-radius:9px}
-select{font:600 14px/1 inherit;font-family:inherit;color:#fff;background:#2a1608;border:1px solid rgba(255,214,160,.35);border-radius:99px;height:40px;padding:0 12px;max-width:150px}
-.get{display:inline-flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap;text-decoration:none;font-weight:800;color:#3a1a02;background:linear-gradient(#ffd793,#ff9d33);border-radius:99px;box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 14px 34px rgba(255,120,10,.32);height:60px;padding:0 30px;font-size:18px;transition:transform .15s}
-.get:hover{transform:translateY(-2px)}.get:active{transform:translateY(1px)}
-.get.sm{height:40px;padding:0 18px;font-size:14px;box-shadow:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+:focus-visible{outline:3px solid #e2620b;outline-offset:3px;border-radius:8px}
+.bar{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px max(20px,calc((100vw - 1180px)/2));transition:background .3s,box-shadow .3s}
+.bar.on{background:rgba(255,250,242,.96);box-shadow:0 2px 14px rgba(150,90,30,.12)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--h);font-weight:900;font-size:22px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand img{width:38px;height:38px;border-radius:12px}
+select{font:600 14px/1 inherit;font-family:inherit;color:var(--ink);background:#fff;border:2px solid #f6dcbc;border-radius:99px;height:42px;padding:0 12px;max-width:150px}
+.get{display:inline-flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap;text-decoration:none;font-family:var(--h);font-weight:900;color:#4a2200;background:#ffb04a;border-radius:99px;box-shadow:0 6px 0 #e98a1c,0 18px 26px rgba(200,110,20,.22);height:64px;padding:0 32px;font-size:20px;transition:transform .12s,box-shadow .12s}
+.get:hover{transform:translateY(2px);box-shadow:0 4px 0 #e98a1c,0 12px 20px rgba(200,110,20,.22)}.get:active{transform:translateY(6px);box-shadow:0 0 0 #e98a1c}
+.get.sm{height:42px;padding:0 18px;font-size:15px;box-shadow:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .bar.on .get.sm{opacity:1;visibility:visible}
-.s{position:relative;overflow-x:clip}
-.s:before{content:"";position:absolute;inset:-12% 0;pointer-events:none;background:radial-gradient(46% 42% at 72% 52%,rgba(var(--glow),.50),rgba(var(--glow),.15) 55%,transparent)}
-.flip:before{background:radial-gradient(46% 42% at 28% 52%,rgba(var(--glow),.50),rgba(var(--glow),.15) 55%,transparent)}
-.green{--glow:38,150,82;--sub:#d6f5e0}.night{--glow:78,92,215;--sub:#dfe3ff}
-.in{position:relative;max-width:1180px;margin:0 auto;padding:60px 20px;min-height:min(880px,100vh);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px}
+.s{position:relative;background:var(--c);overflow-x:clip}
+.s:before{content:"";position:absolute;left:0;right:0;top:-57px;height:58px;background:var(--c);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 58' preserveAspectRatio='none'%3E%3Cpath d='M0 58V30C150 0 300 0 450 26S800 62 950 30 1130 8 1200 22V58z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 58' preserveAspectRatio='none'%3E%3Cpath d='M0 58V30C150 0 300 0 450 26S800 62 950 30 1130 8 1200 22V58z'/%3E%3C/svg%3E") 0 0/100% 100%}
+.flip:before{transform:scaleX(-1)}
+.hero:before{display:none}
+#s2{--c:#ffecbf}#s3{--c:#ffe1d0}#s4{--c:#fff3d6}#s5{--c:#daf1df;--sub:#3f6b4c}#s6{--c:#dcf0fa;--sub:#46667a}#s7{--c:#e8e3fb;--sub:#5f558a}#s8{--c:#ffe6c4}
+.scene:before{content:"";position:absolute;left:50%;top:50%;width:88%;aspect-ratio:1;transform:translate(-50%,-50%);background:rgba(255,255,255,.62);border-radius:47% 53% 58% 42%/52% 44% 56% 48%}
+.flip .scene:before{border-radius:56% 44% 45% 55%/46% 56% 44% 54%}
+.in{position:relative;max-width:1180px;margin:0 auto;padding:60px 20px;min-height:min(820px,100vh);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px}
 .tx{position:relative;z-index:4;min-width:0}
-.flip .tx{order:2;padding-left:50px}
-h1,h2{font-weight:900;line-height:1.1;letter-spacing:-.045em;font-size:84px}
-h2{font-size:72px}
-.a,.b{display:block;letter-spacing:-.045em;white-space:nowrap;width:max-content;max-width:none}
-.a{font-size:.86em}
-.b{padding:.02em .08em .08em 0;background:linear-gradient(#ffedc8 8%,#ffc05c 42%,#ff8a1f 80%,#f26a06);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #b34a02) drop-shadow(0 4px 0 #6b2c02)}
-html:not([lang^=ko]):not([lang^=ja]):not([lang^=zh]) h1{font-size:72px}
-html:not([lang^=ko]):not([lang^=ja]):not([lang^=zh]) h2{font-size:62px}
-.sub{margin-top:22px;font-size:21px;font-weight:600;letter-spacing:-.015em;color:var(--sub);white-space:nowrap;width:max-content}
-.pill{display:inline-block;margin-bottom:16px;padding:7px 16px;border-radius:99px;font-size:15px;font-weight:800;color:#3a1a02;background:linear-gradient(#ffe0a8,#ffb04a)}
-.keep{list-style:none;margin-top:30px}
-.keep li{white-space:nowrap;width:max-content;font-size:18px;font-weight:600;padding:13px 0;color:#eafbf0}
-.keep li+li{border-top:1px solid rgba(160,240,190,.22)}
+.flip .tx{order:2;padding-left:60px}
+h1,h2{font-family:var(--h);font-weight:900;line-height:1.16;font-size:88px}
+h2{font-size:74px}
+.a,.b{display:block;white-space:nowrap;width:max-content;max-width:none}
+.a{font-size:.86em}.b{color:var(--or)}
+html:not([lang=ko]):not([lang=ja]):not([lang^=zh]) :is(h1,h2){letter-spacing:-.025em}
+html:not([lang=ko]) h1{font-size:72px}html:not([lang=ko]) h2{font-size:62px}
+.sub{margin-top:18px;font-size:21px;font-weight:600;letter-spacing:-.015em;color:var(--sub);white-space:nowrap;width:max-content}
+.pill{display:inline-block;margin-bottom:14px;padding:7px 16px;border-radius:99px;font-size:15px;font-weight:800;color:#4a2200;background:#ffc36e}
+.keep{list-style:none;margin-top:28px;display:grid;gap:10px;justify-items:start}
+.keep li{white-space:nowrap;width:max-content;font-size:18px;font-weight:600;padding:12px 20px;color:#2c5a3a;background:#fff;border-radius:22px}
 .scene{position:relative;z-index:3;min-width:0}
-.scene img{display:block;width:118%;height:auto;margin-left:-9%;max-width:none}
-.js .scene img{transform:translateY(46px) scale(.96);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.scene img{position:relative;display:block;width:112%;height:auto;margin-left:-6%;max-width:none}
+.js .scene img{transform:translateY(40px) scale(.92) rotate(-2deg);opacity:0;transition:transform .8s cubic-bezier(.3,1.6,.5,1),opacity .4s}
 .js .scene.in-v img{transform:none;opacity:1}
-.hero .in{min-height:min(940px,100vh);padding-top:90px}
-.hero .get{margin-top:40px}
-.hero .scene img{width:124%;margin-left:-12%}
+.hero .in{min-height:min(900px,100vh);padding-top:90px}
+.hero .get{margin-top:36px}
 .yarn{position:absolute;left:0;top:0;width:100%;z-index:2;pointer-events:none;overflow:visible}
-.end{position:relative;overflow:hidden;text-align:center;display:block;padding:min(720px,103vw) 20px 110px;background:var(--bg)}
-.end:before{content:"";position:absolute;inset:0;background:radial-gradient(min(760px,95vw) min(620px,85vw) at 50% min(470px,66vw),rgba(255,132,24,.52),rgba(255,132,24,.14) 52%,transparent 72%)}
-.end .bgc{position:absolute;left:50%;top:min(110px,14vw);width:min(920px,132vw);aspect-ratio:1300/1042;transform:translateX(-50%);background:url(img/end.webp) 50% 0/100% auto no-repeat}
-.end .a,.end .b,.end .sub{margin-left:auto;margin-right:auto}.end .b{padding-left:.08em}.end .tx{position:relative;display:flex;flex-direction:column;align-items:center}
-.end .get{margin-top:34px}.end .two{margin-top:18px;font-size:16px;font-weight:600;color:#e9cba8}
-.ball{position:absolute;z-index:3;width:120px;height:120px;right:max(24px,calc(50% - 470px));bottom:96px}
-footer{position:relative;z-index:4;background:var(--bg);color:#c9ab8c;text-align:center;font-size:14px;line-height:2.2;padding:26px 20px 40px}
-footer a{color:#ffdcb0}
+.end .in{display:flex;flex-direction:column;justify-content:flex-start;text-align:center;padding:70px 20px 0;min-height:0}
+.end .tx{width:100%;display:flex;flex-direction:column;align-items:center}
+.end :is(.a,.b,.sub){margin-left:auto;margin-right:auto}.end .get{margin-top:30px}.end .two{margin-top:22px;font-size:16px;font-weight:600;color:var(--sub)}
+.cat{position:relative;z-index:3;width:min(430px,80vw);margin:26px auto 0;left:-40px}
+.cat img{display:block;width:100%;height:auto}
+.ball{position:absolute;z-index:4;width:34%;right:-22%;bottom:3%}
+footer{position:relative;z-index:4;background:#ffe6c4;color:#80583a;text-align:center;font-size:14px;line-height:2.2;padding:34px 20px 40px}
+footer a{color:#8a4208}
 @media(max-width:820px){
- .in{display:block;min-height:0;padding:64px 0 34px;text-align:center}
- .hero .in{min-height:0;padding-top:96px}
+ .in{display:block;min-height:0;padding:56px 0 60px;text-align:center}
+ .hero .in{min-height:0;padding-top:92px}
  .tx,.flip .tx{padding:0 30px;display:flex;flex-direction:column;align-items:center}
- h1{font-size:62px!important}h2{font-size:52px!important}
- .b{padding-left:.08em}
- .sub{font-size:17px;margin-top:14px}
- .hero .get{margin-top:24px}
- .scene,.hero .scene{max-width:520px;margin:6px auto 0}
- .scene img,.hero .scene img{width:112%;margin-left:-6%}
- .s:before,.flip:before{inset:0;background:radial-gradient(95% 34% at 50% 62%,rgba(var(--glow),.50),rgba(var(--glow),.14) 60%,transparent)}
- .keep{margin-top:14px}.keep li{font-size:15.5px;padding:9px 0;margin:0 auto}
- .end{padding:103vw 0 150px}.a,.b,.sub{margin-left:auto;margin-right:auto}
- .ball{width:84px;height:84px;right:22px;bottom:40px}
- .bar{gap:8px;padding:10px 14px}.get.sm{padding:0 14px;flex:none}select{max-width:104px;padding:0 6px 0 12px;flex:0 1 auto;min-width:0}.brand{font-size:16px;gap:8px}
+ .a,.b,.sub{margin-left:auto;margin-right:auto}
+ h1{font-size:64px!important}h2{font-size:52px!important}
+ .sub{font-size:17px;margin-top:12px}
+ .hero .get{margin-top:22px}
+ .scene{max-width:500px;margin:14px auto 0}
+ .scene img{width:106%;margin-left:-3%}
+ .keep{margin-top:18px;justify-items:center}.keep li{font-size:15.5px;padding:9px 16px}
+ .end .in{padding:56px 0 0}.end .tx{padding:0 30px}.cat{width:min(330px,72vw)}
+ .bar{gap:8px;padding:10px 14px}.get.sm{padding:0 14px;flex:none}select{max-width:104px;padding:0 6px 0 12px;flex:0 1 auto;min-width:0}.brand{font-size:19px;gap:8px}
 }
-@media(max-width:380px){.get{font-size:16px;padding:0 20px;gap:9px}.brand img{width:30px;height:30px}select{max-width:88px}.get.sm{font-size:13px;padding:0 11px}}
+@media(max-width:420px){.get{font-size:17px;padding:0 20px;gap:9px}}
+@media(max-width:380px){.brand{font-size:17px}.brand img{width:32px;height:32px}select{max-width:130px}.get.sm{display:none}}
 @media(prefers-reduced-motion:reduce){.js .scene img{transform:none;opacity:1;transition:none}.get{transition:none}}
 </style>
 </head>
@@ -96,15 +99,15 @@ footer a{color:#ffdcb0}
 </header>
 <svg class="yarn" id="yarn" aria-hidden="true"></svg>
 <main id="top">
-<section class="s hero" id="s1"><div class="in"><div class="tx"><h1><span class="a fit" data-k="t.0.0">쓰던 폰이</span> <span class="b fit" data-k="t.0.1">펫캠으로</span></h1><p class="sub fit" data-k="t.0.2">카메라 살 필요 없어요</p><a class="get" href="https://play.google.com/store/apps/details?id=com.cheetahcam.app"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.7-.4.7-1.4 0-1.8L2.6.7C1.9.3 1 .8 1 1.6z" fill="currentColor"/></svg><span data-k="g">Google Play에서 무료로 받기</span></a></div><div class="scene"><img data-s="1" src="img/s/ko-1.webp" width="1050" height="1200" alt="" fetchpriority=high decoding="async"></div></div></section>
-<section class="s flip" id="s2"><div class="in"><div class="tx"><h2><span class="a fit" data-k="t.1.0">말 걸면</span> <span class="b fit" data-k="t.1.1">다가와요</span></h2><p class="sub fit" data-k="t.1.2">누르고 말하기 · 전화처럼 통화</p></div><div class="scene"><img data-s="2" src="img/s/ko-2.webp" width="1050" height="1200" alt="" loading=lazy decoding="async"></div></div></section>
-<section class="s" id="s3"><div class="in"><div class="tx"><h2><span class="a fit" data-k="t.2.0">놓친 순간도</span> <span class="b fit" data-k="t.2.1">자동 녹화</span></h2><p class="sub fit" data-k="t.2.2">움직일 때만 · 집 폰에만 저장</p></div><div class="scene"><img data-s="3" src="img/s/ko-3.webp" width="1050" height="1200" alt="" loading=lazy decoding="async"></div></div></section>
-<section class="s flip" id="s4"><div class="in"><div class="tx"><h2><span class="a fit" data-k="t.3.0">오늘 하루,</span> <span class="b fit" data-k="t.3.1">일기로</span></h2><p class="sub fit" data-k="t.3.2">얼마나 놀고 얼마나 쉬었는지</p></div><div class="scene"><img data-s="4" src="img/s/ko-4.webp" width="1050" height="1200" alt="" loading=lazy decoding="async"></div></div></section>
-<section class="s green" id="s5"><div class="in"><div class="tx"><h2><span class="a fit" data-k="t.4.0">영상은 서버에</span> <span class="b fit" data-k="t.4.1">저장하지 않아요</span></h2><p class="sub fit" data-k="t.4.2">우리 가족끼리만 · 처음부터 끝까지 암호화</p><ul class="keep"><li class="fit" data-k="s.0">새 폰은 가족 모두가 승인해야 들어와요</li><li class="fit" data-k="s.1">잃어버린 폰은 누구나 바로 뺄 수 있어요</li><li class="fit" data-k="s.2">녹화는 집 폰 안에만 보관해요</li></ul></div><div class="scene"><img data-s="5" src="img/s/ko-5.webp" width="1050" height="1200" alt="" loading=lazy decoding="async"></div></div></section>
-<section class="s flip" id="s6"><div class="in"><div class="tx"><h2><span class="a fit" data-k="t.5.0">여러 대도</span> <span class="b fit" data-k="t.5.1">한 화면에</span></h2><p class="sub fit" data-k="t.5.2">모아 보기 · 칸마다 통화 따로</p></div><div class="scene"><img data-s="6" src="img/s/ko-6.webp" width="1050" height="1200" alt="" loading=lazy decoding="async"></div></div></section>
-<section class="s night" id="s7"><div class="in"><div class="tx"><span class="pill" data-k="p">치타캠 플러스</span><h2><span class="a fit" data-k="t.6.0">움직이면</span> <span class="b fit" data-k="t.6.1">바로 알려 줘요</span></h2><p class="sub fit" data-k="t.6.2">밤에는 소리 없이 · 아침에 요약</p></div><div class="scene"><img data-s="7" src="img/s/ko-7.webp" width="1050" height="1200" alt="" loading=lazy decoding="async"></div></div></section>
-<section class="end" id="s8"><div class="bgc"></div><div class="tx"><h2><span class="a fit" data-k="t.7.0">지금,</span> <span class="b fit" data-k="t.7.1">뭐 하고 있을까?</span></h2><p class="sub fit" data-k="t.7.2">설치만 하면 끝 · 회원가입 없음</p><a class="get" href="https://play.google.com/store/apps/details?id=com.cheetahcam.app"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.7-.4.7-1.4 0-1.8L2.6.7C1.9.3 1 .8 1 1.6z" fill="currentColor"/></svg><span data-k="g">Google Play에서 무료로 받기</span></a><p class="two" data-k="w">폰 두 대면 충분해요</p></div>
-<svg class="ball" id="ball" viewBox="0 0 200 200" aria-hidden="true"></svg></section>
+<section class="s hero" id="s1"><div class="in"><div class="tx"><h1><span class="a fit" data-k="t.0.0">쓰던 폰이</span> <span class="b fit" data-k="t.0.1">펫캠으로</span></h1><p class="sub fit" data-k="t.0.2">카메라 살 필요 없어요</p><a class="get" href="https://play.google.com/store/apps/details?id=com.cheetahcam.app"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.7-.4.7-1.4 0-1.8L2.6.7C1.9.3 1 .8 1 1.6z" fill="currentColor"/></svg><span data-k="g">Google Play에서 무료로 받기</span></a></div><div class="scene"><img data-s="1" src="img/s/ko-1.webp?v=3" width="1050" height="1200" alt="" fetchpriority=high decoding="async"></div></div></section>
+<section class="s flip" id="s2"><div class="in"><div class="tx"><h2><span class="a fit" data-k="t.1.0">말 걸면</span> <span class="b fit" data-k="t.1.1">다가와요</span></h2><p class="sub fit" data-k="t.1.2">누르고 말하기 · 전화처럼 통화</p></div><div class="scene"><img data-s="2" src="img/s/ko-2.webp?v=3" width="1050" height="1200" alt="" loading=lazy decoding="async"></div></div></section>
+<section class="s" id="s3"><div class="in"><div class="tx"><h2><span class="a fit" data-k="t.2.0">놓친 순간도</span> <span class="b fit" data-k="t.2.1">자동 녹화</span></h2><p class="sub fit" data-k="t.2.2">움직일 때만 · 집 폰에만 저장</p></div><div class="scene"><img data-s="3" src="img/s/ko-3.webp?v=3" width="1050" height="1200" alt="" loading=lazy decoding="async"></div></div></section>
+<section class="s flip" id="s4"><div class="in"><div class="tx"><h2><span class="a fit" data-k="t.3.0">오늘 하루,</span> <span class="b fit" data-k="t.3.1">일기로</span></h2><p class="sub fit" data-k="t.3.2">얼마나 놀고 얼마나 쉬었는지</p></div><div class="scene"><img data-s="4" src="img/s/ko-4.webp?v=3" width="1050" height="1200" alt="" loading=lazy decoding="async"></div></div></section>
+<section class="s green" id="s5"><div class="in"><div class="tx"><h2><span class="a fit" data-k="t.4.0">영상은 서버에</span> <span class="b fit" data-k="t.4.1">저장하지 않아요</span></h2><p class="sub fit" data-k="t.4.2">우리 가족끼리만 · 처음부터 끝까지 암호화</p><ul class="keep"><li class="fit" data-k="s.0">새 폰은 가족 모두가 승인해야 들어와요</li><li class="fit" data-k="s.1">잃어버린 폰은 누구나 바로 뺄 수 있어요</li><li class="fit" data-k="s.2">녹화는 집 폰 안에만 보관해요</li></ul></div><div class="scene"><img data-s="5" src="img/s/ko-5.webp?v=3" width="1050" height="1200" alt="" loading=lazy decoding="async"></div></div></section>
+<section class="s flip" id="s6"><div class="in"><div class="tx"><h2><span class="a fit" data-k="t.5.0">여러 대도</span> <span class="b fit" data-k="t.5.1">한 화면에</span></h2><p class="sub fit" data-k="t.5.2">모아 보기 · 칸마다 통화 따로</p></div><div class="scene"><img data-s="6" src="img/s/ko-6.webp?v=3" width="1050" height="1200" alt="" loading=lazy decoding="async"></div></div></section>
+<section class="s night" id="s7"><div class="in"><div class="tx"><span class="pill" data-k="p">치타캠 플러스</span><h2><span class="a fit" data-k="t.6.0">움직이면</span> <span class="b fit" data-k="t.6.1">바로 알려 줘요</span></h2><p class="sub fit" data-k="t.6.2">밤에는 소리 없이 · 아침에 요약</p></div><div class="scene"><img data-s="7" src="img/s/ko-7.webp?v=3" width="1050" height="1200" alt="" loading=lazy decoding="async"></div></div></section>
+<section class="s end" id="s8"><div class="in"><div class="tx"><h2><span class="a fit" data-k="t.7.0">지금,</span> <span class="b fit" data-k="t.7.1">뭐 하고 있을까?</span></h2><p class="sub fit" data-k="t.7.2">설치만 하면 끝 · 회원가입 없음</p><a class="get" href="https://play.google.com/store/apps/details?id=com.cheetahcam.app"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.7-.4.7-1.4 0-1.8L2.6.7C1.9.3 1 .8 1 1.6z" fill="currentColor"/></svg><span data-k="g">Google Play에서 무료로 받기</span></a><p class="two" data-k="w">폰 두 대면 충분해요</p></div>
+<div class="cat"><img src="img/end.webp?v=3" width="649" height="980" alt="" loading="lazy" decoding="async"><svg class="ball" id="ball" viewBox="0 0 200 200" aria-hidden="true"></svg></div></div></section>
 </main>
 <footer><div><span data-k="c">문의</span> · <a href="mailto:chitakanuu@gmail.com">chitakanuu@gmail.com</a></div><div><a id="pp" href="privacy-ko.html" data-k="v">개인정보처리방침</a></div></footer>
 <script>
@@ -116,7 +119,7 @@ function fit(){all('.fit').forEach(function(e){e.style.fontSize='';var p=e.close
  all('h1,h2').forEach(function(h){var a=h.querySelector('.a'),b=h.querySelector('.b'),f=parseFloat(getComputedStyle(h).fontSize),r=Math.min(parseFloat(getComputedStyle(a).fontSize)/(f*.86),parseFloat(getComputedStyle(b).fontSize)/f);if(r<.999){a.style.fontSize=f*.86*r+'px';b.style.fontSize=f*r+'px'}})}
 function set(l){var t=T[l];D.documentElement.lang=t.h;$('lg').value=l;
  all('[data-k]').forEach(function(e){e.textContent=e.dataset.k.split('.').reduce(function(o,k){return o[k]},t)});
- all('img[data-s]').forEach(function(i){var u='img/s/'+l+'-'+i.dataset.s+'.webp';if(i.getAttribute('src')!==u)i.src=u});
+ all('img[data-s]').forEach(function(i){var u='img/s/'+l+'-'+i.dataset.s+'.webp?v=3';if(i.getAttribute('src')!==u)i.src=u});
  $('pp').href=l==='ko'?'privacy-ko.html':'privacy-en.html';
  D.title=t.n+(l==='ko'?' · CheetahCam':'')+' — '+t.t[0][0]+' '+t.t[0][1];fit();draw()}
 var L=null;try{L=localStorage.getItem('lang')}catch(e){}
@@ -125,17 +128,17 @@ $('lg').onchange=function(){set(this.value);try{localStorage.setItem('lang',this
 // 털실: 장면에서 장면으로 이어지고, 스크롤한 만큼 풀림
 var seg=[];
 function draw(){var W=D.documentElement.clientWidth,m=W<=820,y=$('yarn'),sy=scrollY,P=all('.scene').map(function(e){var r=e.getBoundingClientRect();return{x:r.left+r.width/2,t:r.top+sy,b:r.bottom+sy}}),br=$('ball').getBoundingClientRect(),B={x:br.left+br.width/2,y:br.top+sy+br.height/2},o='';
- y.setAttribute('height',D.body.scrollHeight);y.style.height=D.body.scrollHeight+'px';
+ y.style.height='0';y.setAttribute('height',D.body.scrollHeight);y.style.height=D.body.scrollHeight+'px';
  for(var i=0;i<P.length;i++){var a=P[i],n=P[i+1],x0=a.x,y0=a.b-(a.b-a.t)*.22,x1=n?n.x:B.x,y1=n?n.t+(n.b-n.t)*.42:B.y,d;
-  if(m){var e=i%2?9:W-9,s=i%2?-1:1;d='M'+x0+' '+y0+' C'+(x0+s*W*.35)+' '+(y0+30)+' '+e+' '+(y0+20)+' '+e+' '+(y0+150)+(n?' L'+e+' '+(n.t-10)+' C'+e+' '+(n.t+110)+' '+(x1+s*W*.4)+' '+y1+' '+x1+' '+y1:' L'+e+' '+(B.y-170)+' C'+e+' '+(B.y-60)+' '+(B.x)+' '+(B.y-90)+' '+B.x+' '+B.y)}
-  else{var h=y1-y0;d='M'+x0+' '+y0+' C'+x0+' '+(y0+h*.62)+' '+x1+' '+(y0+h*.30)+' '+x1+' '+y1}
-  o+='<path d="'+d+'" stroke="#7c2c03" stroke-width="'+(m?7:11)+'"/><path d="'+d+'" stroke="#f58a26" stroke-width="'+(m?4.5:7)+'"/><path d="'+d+'" stroke="#ffc880" stroke-width="'+(m?1.4:2)+'"/>'}
+  if(m){var e=i%2?9:W-9,s=i%2?-1:1;d='M'+x0+' '+y0+' C'+(x0+s*W*.35)+' '+(y0+30)+' '+e+' '+(y0+20)+' '+e+' '+(y0+150)+(n?' L'+e+' '+(n.t-10)+' C'+e+' '+(n.t+110)+' '+(x1+s*W*.4)+' '+y1+' '+x1+' '+y1:' L'+e+' '+(B.y-120)+' C'+e+' '+(B.y-20)+' '+(B.x+10)+' '+(B.y-70)+' '+B.x+' '+B.y)}
+  else{var h=y1-y0;if(!n)d='M'+x0+' '+y0+' C'+x0+' '+(y0+h*.3)+' '+(x1+W*.24)+' '+(y0+h*.45)+' '+(x1+W*.2)+' '+(y0+h*.72)+' S'+(x1+60)+' '+(y1+20)+' '+x1+' '+y1;else d='M'+x0+' '+y0+' C'+x0+' '+(y0+h*.62)+' '+x1+' '+(y0+h*.30)+' '+x1+' '+y1}
+  o+='<path d="'+d+'" stroke="#e07a1a" stroke-width="'+(m?7:11)+'"/><path d="'+d+'" stroke="#ff9f3d" stroke-width="'+(m?4.5:7)+'"/><path d="'+d+'" stroke="#ffd7a3" stroke-width="'+(m?1.4:2)+'"/>'}
  y.innerHTML='<g fill="none" stroke-linecap="round">'+o+'</g>';
  var q=y.querySelectorAll('path');seg=[];for(i=0;i<P.length;i++){var l=q[i*3].getTotalLength();seg.push({p:[q[i*3],q[i*3+1],q[i*3+2]],l:l,a:P[i].b-(P[i].b-P[i].t)*.22,b:P[i+1]?P[i+1].t+(P[i+1].b-P[i+1].t)*.42:B.y,v:-1});}
  roll()}
 function roll(){var e=scrollY+innerHeight*.78,end=scrollY+innerHeight>=D.body.scrollHeight-60;seg.forEach(function(s){var k=calm||end?1:Math.max(0,Math.min(1,(e-s.a)/(s.b-s.a)));if(k===s.v)return;s.v=k;s.p.forEach(function(p){p.style.strokeDasharray=s.l;p.style.strokeDashoffset=s.l*(1-k);p.style.visibility=k?'':'hidden'})});$('bar').classList.toggle('on',scrollY>innerHeight*.55)}
-(function(){var g='',i;for(i=0;i<13;i++)g+='<ellipse cx="100" cy="100" rx="'+(10+i*8)+'" ry="112" transform="rotate(34 100 100)" stroke="#a84508" opacity=".5"/>';for(i=0;i<9;i++)g+='<ellipse cx="78" cy="'+(40+i*11)+'" rx="98" ry="'+(16+i*3)+'" transform="rotate(-24 100 100)" stroke="#ffb45e" opacity=".62"/>';
- $('ball').innerHTML='<defs><radialGradient id="yb" cx=".36" cy=".3" r=".8"><stop stop-color="#ffc880"/><stop offset=".5" stop-color="#f5811d"/><stop offset="1" stop-color="#7c2c03"/></radialGradient><clipPath id="yc"><circle cx="100" cy="100" r="96"/></clipPath></defs><circle cx="100" cy="100" r="96" fill="url(#yb)"/><g clip-path="url(#yc)" fill="none" stroke-width="7">'+g+'</g>'})();
+(function(){var g='',i;for(i=0;i<13;i++)g+='<ellipse cx="100" cy="100" rx="'+(10+i*8)+'" ry="112" transform="rotate(34 100 100)" stroke="#e07a1a" opacity=".55"/>';for(i=0;i<9;i++)g+='<ellipse cx="78" cy="'+(40+i*11)+'" rx="98" ry="'+(16+i*3)+'" transform="rotate(-24 100 100)" stroke="#ffb45e" opacity=".62"/>';
+ $('ball').innerHTML='<defs><radialGradient id="yb" cx=".36" cy=".3" r=".8"><stop stop-color="#ffd59a"/><stop offset=".55" stop-color="#ff9f3d"/><stop offset="1" stop-color="#e57a18"/></radialGradient><clipPath id="yc"><circle cx="100" cy="100" r="96"/></clipPath></defs><circle cx="100" cy="100" r="96" fill="url(#yb)"/><g clip-path="url(#yc)" fill="none" stroke-width="7">'+g+'</g>'})();
 var tick=0;addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(function(){tick=0;roll()})}},{passive:true});
 var lw=0;addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;fit();draw()}});lw=innerWidth;
 if('IntersectionObserver'in window&&!calm){var io=new IntersectionObserver(function(x){x.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in-v');io.unobserve(e.target)}})},{threshold:.12});all('.scene').forEach(function(e){io.observe(e)})}else all('.scene').forEach(function(e){e.classList.add('in-v')});
